@@ -362,7 +362,7 @@ open(OUT, ">:raw", $outdir."/index.html");
 while (<IN>)
 {
 	my $line = $_;
-	$line =~ s/<<<RANGES>>>/$ranges/;
+	$line =~ s/'<<<RANGES>>>'/$ranges/;
 	print OUT $line;
 }
 close(OUT);

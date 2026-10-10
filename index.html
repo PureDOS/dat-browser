@@ -56,7 +56,7 @@ function Find()
 var inQuery, inDATId, matches = [], hashdic = {};
 function Lookup(str)
 {
-	var ranges = [<<<RANGES>>>];
+	var ranges = ['<<<RANGES>>>'];
 	var split = str.match(/^(.+?)\/(.*)$/);
 	document.title += " - " + (document.getElementById("qry").value = ((split && split[2]) || str));
 	inDATId = (split && DecodeQry(split[1]));
@@ -197,8 +197,8 @@ function AddToView()
 	if (db.indexOf('"depot"') > 0) // json depots object
 		{try{for (const i of JSON.parse(db).depot.items)
 		{
-			if (i.chunks.length == 1) Proc(i.path, i.chunks[0].size, null, i.chunks[0].md5);
-			else { let sz = 0; for (const c of i.chunks) sz += c.size; Proc(i.path, sz, null, i.md5); }
+			if (i.chunks && i.chunks.length == 1) Proc(i.path, i.chunks[0].size, null, i.chunks[0].md5);
+			else if (i.chunks) { let sz = 0; for (const c of i.chunks) sz += c.size; Proc(i.path, sz, null, i.md5); }
 		}}catch{}}
 	if (db.indexOf('<rom') >= 0) // xml tags
 	{
