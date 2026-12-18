@@ -67,6 +67,10 @@ our %tdc_validtags = (
 	"1.440k" => 1, "1.44M" => 1, "1200" => 1, "1200k" => 1, "1200k-1440k" => 1, "1200k-360k" => 1, "1220k" => 1, "1220k-360k" => 1, "1220kb" => 1, "1440K" => 1, "1440k" => 1, "1440k-720k" => 1, "160" => 1, "160k" => 1, "180k" => 1, "180k-360k" => 1, "320k" => 1, "360" => 1, "360K" => 1, "360k" => 1, "360k-1200k" => 1, "360k-720k" => 1, "720" => 1, "720K" => 1, "720k" => 1, "720k-1200k" => 1, "720k-1220k" => 1, "720k-1440k" => 1,
 );
 
+our %tdc_include_installers = (
+	"Traffic Department 2192 (Installer) (1994)(Monkey Business, Inc.) [Action]" => 1,
+);
+
 our %digitoxin_ignoredirs = ( "Docs" => 1, "Flux" => 1, "Patch Disks" => 1, "TSN" => 1 );
 our $digitoxin_ignoregames = qr/^(NamingScheme|forensics)(\.txt|)$| - Docs$|\[Flux\]/;
 
@@ -210,7 +214,7 @@ foreach my $datid (sort keys %dats)
 				{
 					if ($ingame ne "(") { die "    [$datid] Double game '$ingame' [$1]\n"; }
 					$ingame = $1;
-					if (index($ingame, "(Installer)") != -1) { $ingame = 0; next; }
+					if (index($ingame, "(Installer)") != -1 && !$tdc_include_installers{$ingame}) { $ingame = 0; next; }
 					my $gameyear = (($ingame =~ /\((\d+x* ?)\)/)[0]);
 					#if (!$gameyear) { print "    No year in '$ingame'\n"; }
 					if (!$gameyear) { $ingame = 0; next; }
