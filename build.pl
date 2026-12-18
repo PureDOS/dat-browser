@@ -46,13 +46,13 @@ our %dats = (
 	TGOD => "https://github.com/PureDOS/dat-browser/releases/download/dats/tgod_floppy_images_pdfix.zip",
 
 	# Digitoxin's PC Game Preservation Project (https://github.com/Eggmansworld/Datfiles/releases/tag/digitoxin)
-	DIGITOXIN => "https://github.com/Eggmansworld/Datfiles/releases/download/digitoxin/Digitoxin.s.PC.Game.Preservation.Project.2026-04-30_RomVault.zip",
+	DIGITOXIN => "https://github.com/Eggmansworld/Datfiles/releases/download/digitoxin/Digitoxin.s.PC.Game.Preservation.Project.2026-11-15_RomVault.zip",
 );
 
 our %dat_filter = map { die "Build for unknown DAT requested '".uc($_)."'" if !$dats{uc($_)}; uc($_) => 1; } @ARGV;
 
 our %zipfilter = (
-	DIGITOXIN => qr/^Floppy\//,
+	DIGITOXIN => qr/PC Floppy Disk Image Collection\//,
 	PURE => qr/\.xml$/,
 );
 
