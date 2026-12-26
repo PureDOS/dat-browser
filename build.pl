@@ -69,6 +69,7 @@ our %tdc_validtags = (
 
 our %tdc_include_installers = (
 	"Traffic Department 2192 (Installer) (1994)(Monkey Business, Inc.) [Action]" => 1,
+	"Super Solvers- Gizmos & Gadgets! (Installer) (1993)(The Learning Company) [Action, Educational]" => 1,
 );
 
 our %digitoxin_ignoredirs = ( "Docs" => 1, "Flux" => 1, "Patch Disks" => 1, "TSN" => 1 );
